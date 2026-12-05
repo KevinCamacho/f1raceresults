@@ -1,6 +1,6 @@
 import axios from "axios";
 import { IPosition } from "../types";
-import * as moment from "moment";
+import moment from "moment";
 import { timeParseFormat } from "../constants";
 
 export const getFinishingPositions = (

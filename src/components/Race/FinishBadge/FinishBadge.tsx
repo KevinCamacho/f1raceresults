@@ -6,11 +6,13 @@ import { IDriver } from "../../../types";
 const FinishBadge: FC<{
   finishingPosition: number;
   displayTeamColor?: boolean;
-  driver: IDriver;
-}> = ({ finishingPosition, displayTeamColor, driver }) => {
+  driver?: IDriver;
+  // Shown instead of the driver's name if the driver couldn't be loaded.
+  driverNumber?: number;
+}> = ({ finishingPosition, displayTeamColor, driver, driverNumber }) => {
   const getColor = () => {
     if (displayTeamColor) {
-      return `#${driver.team_colour?.length === 6 ? driver.team_colour : "000000"}`;
+      return `#${driver?.team_colour?.length === 6 ? driver.team_colour : "000000"}`;
     }
     switch (finishingPosition) {
       case 1:
@@ -26,9 +28,16 @@ const FinishBadge: FC<{
 
   return (
     <div className="finish-badge" style={{ background: getColor() }}>
-      {`P${finishingPosition}: ${driver.broadcast_name}`}
+      {`P${finishingPosition}: ${getDriverLabel(driver, driverNumber)}`}
     </div>
   );
+};
+
+const getDriverLabel = (driver?: IDriver, driverNumber?: number) => {
+  if (driver?.broadcast_name) {
+    return driver.broadcast_name;
+  }
+  return driverNumber !== undefined ? `#${driverNumber}` : "Unknown";
 };
 
 export const getFinishBadgeLoadingState = () => {
