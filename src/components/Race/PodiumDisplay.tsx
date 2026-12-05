@@ -7,7 +7,9 @@ import FinishBadge, {
 import { useDrivers } from "../../hooks/useDriver";
 
 const PodiumDisplay: FC<{ raceResult: IPosition[] }> = ({ raceResult }) => {
-  const { data: drivers, isFetching } = useDrivers(raceResult[0].session_key);
+  const { data: drivers, isFetching } = useDrivers(
+    raceResult[0]?.session_key ?? 0,
+  );
 
   if (isFetching) {
     return getPodiumDisplayLoadingState();
@@ -15,24 +17,16 @@ const PodiumDisplay: FC<{ raceResult: IPosition[] }> = ({ raceResult }) => {
 
   return (
     <Stack gap={2}>
-      <FinishBadge
-        finishingPosition={1}
-        driver={
-          drivers?.find((x) => x.driver_number === raceResult[0].driver_number)!
-        }
-      />
-      <FinishBadge
-        finishingPosition={2}
-        driver={
-          drivers?.find((x) => x.driver_number === raceResult[1].driver_number)!
-        }
-      />
-      <FinishBadge
-        finishingPosition={3}
-        driver={
-          drivers?.find((x) => x.driver_number === raceResult[2].driver_number)!
-        }
-      />
+      {raceResult.slice(0, 3).map((position: IPosition, index: number) => (
+        <FinishBadge
+          key={`podium${position.session_key}${position.driver_number}`}
+          finishingPosition={index + 1}
+          driver={drivers?.find(
+            (x) => x.driver_number === position.driver_number,
+          )}
+          driverNumber={position.driver_number}
+        />
+      ))}
     </Stack>
   );
 };

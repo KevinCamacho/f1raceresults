@@ -1,7 +1,7 @@
 import axios from "axios";
 import { ISession } from "../types";
 import { timeParseFormat } from "../constants";
-import * as moment from "moment";
+import moment from "moment";
 
 export const getRaceSessionsForYear = (year: number): Promise<ISession[]> => {
   return axios
